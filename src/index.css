@@ -1,8 +1,11 @@
 body {
   margin: 0;
-  font-family: 'Fira Code', monospace; /* Monospaced font */
-  background-color: #0d0d0d; /* Dark background */
-  color: #f0f0f0; /* Light text color */
+  font-family: 'Fira Code', monospace;
+  background:
+    radial-gradient(circle at top, rgba(15, 119, 133, 0.2), transparent 34%),
+    linear-gradient(180deg, #04070b 0%, #050b10 45%, #0b1117 100%);
+  color: #f0f0f0;
+  overflow-x: hidden;
 }
 
 #root {
@@ -13,8 +16,188 @@ body {
 .App {
   width: 100%;
   min-height: 100vh;
+}
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero canvas {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero__circuit-overlay {
+  position: absolute;
+  inset: -2% -2% -2% -2%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.58;
+  mix-blend-mode: screen;
+}
+
+.hero__circuit-overlay svg {
+  width: 100%;
+  height: 100%;
+}
+
+.circuit-path {
+  fill: none;
+  stroke: rgba(120, 241, 255, 0.12);
+  stroke-width: 0.22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuit-signal-halo {
+  fill: none;
+  stroke: url(#signal-halo-gradient);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 7 19;
+  filter: blur(2.8px);
+  animation: electric-flow 2.6s linear infinite;
+}
+
+.circuit-signal {
+  fill: none;
+  stroke: url(#signal-gradient);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 5 16;
+  filter: drop-shadow(0 0 8px rgba(170, 250, 255, 0.72));
+  animation: electric-flow 2.25s linear infinite;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(53, 240, 255, 0.14), transparent 33%),
+    linear-gradient(180deg, rgba(4, 7, 11, 0.2), rgba(4, 7, 11, 0.62));
+}
+
+.hero__overlay {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.9rem;
+  padding: 2rem;
+  text-align: center;
+  color: #f5fbff;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.hero__eyebrow {
+  margin: 0;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgba(161, 241, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(6, 12, 16, 0.55);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.hero__title {
+  margin: 0;
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  line-height: 0.92;
+}
+
+.hero__subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  color: #9fe8f1;
+}
+
+.hero__description {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(0.95rem, 1.3vw, 1.08rem);
+  line-height: 1.7;
+  color: rgba(237, 247, 250, 0.84);
+}
+
+.hero__scroll-indicator {
+  position: absolute;
+  left: 50%;
+  bottom: 3.2rem;
+  z-index: 3;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  transform: translateX(-50%);
+  color: #dff9ff;
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.hero__scroll-track {
+  width: 1.75rem;
+  height: 3rem;
+  border: 1px solid rgba(166, 241, 255, 0.45);
+  border-radius: 999px;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.35rem;
+  background: rgba(6, 12, 16, 0.4);
+  box-shadow: 0 0 20px rgba(53, 240, 255, 0.15);
+}
+
+.hero__scroll-thumb {
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 999px;
+  background: #a9f7ff;
+  animation: scroll-thumb 1.7s ease-in-out infinite;
+}
+
+@keyframes scroll-thumb {
+  0% {
+    transform: translateY(0);
+    opacity: 0.25;
+  }
+
+  50% {
+    transform: translateY(1rem);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(0);
+    opacity: 0.25;
+  }
+}
+
+@keyframes electric-flow {
+  from {
+    stroke-dashoffset: 0;
+    opacity: 0.3;
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  to {
+    stroke-dashoffset: -38;
+    opacity: 0.3;
+  }
 }

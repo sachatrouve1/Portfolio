@@ -6,6 +6,7 @@ interface Project {
   description: string;
   longDescription: string;
   link: string;
+  secondLink?: string;
 }
 
 interface ProjectModalProps {
@@ -71,9 +72,16 @@ const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) => {
           >
             <h2>{project.title}</h2>
             <p>{project.longDescription}</p>
-            <a href={project.link} target="_blank" rel="noopener noreferrer" style={{ color: '#00ffff', textDecoration: 'none', fontWeight: 'bold' }}>
-              Visiter le projet
-            </a>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+              <a href={project.link} target="_blank" rel="noopener noreferrer" style={{ color: '#00ffff', textDecoration: 'none', fontWeight: 'bold' }}>
+                Visiter le projet principal
+              </a>
+              {project.secondLink && (
+                <a href={project.secondLink} target="_blank" rel="noopener noreferrer" style={{ color: '#8efcff', textDecoration: 'none', fontWeight: 'bold' }}>
+                  Visiter la config Nix
+                </a>
+              )}
+            </div>
             <button
               onClick={onClose}
               style={{

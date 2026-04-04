@@ -15,28 +15,29 @@ const projectVariants = {
 
 const projectsData = [
   {
-    title: 'Simulateur de Double Pendule (C++)',
+    title: 'Simulateur de Double Pendule (C++ / SFML)',
     description: 'Simulation d\'un double pendule en C++ utilisant la librairie SFML, avec rendu configurable et traçage de trajectoire.',
     longDescription: 'Ce projet simule le comportement chaotique d\'un double pendule en C++ avec la librairie SFML. Il permet de configurer le rendu, les performances, le comportement de la simulation, les conditions initiales et le traçage de la trajectoire.',
     link: 'https://github.com/sachatrouve1/Double_Pendulum_Simulator',
   },
   {
-    title: 'Jeu Pong (JavaScript)',
-    description: 'Un jeu Pong simple implémenté en HTML5 Canvas et JavaScript, avec contrôle à la souris et un adversaire IA.',
-    longDescription: 'Ce projet est une version Pong entièrement basée sur le navigateur, développée avec HTML5 Canvas et JavaScript. Il inclut un contrôle à la souris pour le joueur et une intelligence artificielle simple pour l\'adversaire.',
+    title: 'Pong (C++ / SFML)',
+    description: 'Une version modernisée de Pong en C++ et SFML, avec une physique plus travaillée et un gameplay soigné.',
+    longDescription: 'Ce projet reprend Pong en C++ avec SFML et met l\'accent sur le ressenti de jeu, la physique des rebonds et une présentation propre. Le projet est pensé comme une version plus aboutie du classique arcade.',
     link: 'https://github.com/sachatrouve1/Pong',
   },
   {
-    title: 'Jeu de la Vie de Conway (JavaScript)',
-    description: 'Implémentation du Jeu de la Vie de Conway utilisant JavaScript et Canvas.',
-    longDescription: 'Ce projet explore les règles d\'évolution des cellules sur une grille dans le célèbre Jeu de la Vie de Conway. Développé en JavaScript avec l\'API Canvas pour le rendu visuel.',
+    title: 'Jeu de la vie (C++ / SFML)',
+    description: 'Une version interactive du Jeu de la vie de Conway en C++ et SFML, avec un rendu plus vivant.',
+    longDescription: 'Ce projet propose une simulation du Jeu de la vie de Conway en C++ avec SFML. L\'objectif est de rendre l\'automate cellulaire plus lisible et plus agréable à explorer grâce à un affichage travaillé.',
     link: 'https://github.com/sachatrouve1/Game-of-life',
   },
   {
-    title: 'Rice Arch - Hyprland (Hyprladus)',
-    description: 'Un "rice" soigné et fonctionnel pour Hyprland, avec un thème global généré par Pywal.',
+    title: 'Linux - Hyprland',
+    description: 'Expérimentations sur diverses distributions Linux (Debian, Arch, NixOS), pour un usage principal et quotidien. J\'ai pu également réaliser une entière configuration Hyprland. avec passion.',
     longDescription: 'Hyprladus est une configuration personnalisée pour l\'environnement de bureau Hyprland sur Arch Linux. Le thème est généré dynamiquement par Pywal en fonction du fond d\'écran. Le projet inclut un script d\'installation et de nombreux raccourcis pour la gestion des fenêtres, des applications et des médias.',
     link: 'https://github.com/sachatrouve1/Hyprladus',
+    secondLink: 'https://github.com/sachatrouve1/NixConfig',
   },
   {
     title: 'Latice-Cotech (Jeu de plateau)',
@@ -46,8 +47,8 @@ const projectsData = [
   },
   {
     title: 'Uniliste (Projet de groupe)',
-    description: 'Un projet de groupe. (Le fichier README n\'a pas pu être trouvé).',
-    longDescription: 'Un projet de groupe dont les détails seront ajoutés ultérieurement. (Le fichier README n\'a pas pu être trouvé sur le dépôt GitHub).',
+    description: 'Un projet réalisé en équipe, autour d\'une application de numérisation de feuille d\'appel.',
+    longDescription: 'Uniliste est un projet de groupe développé en collaboration avec d\'autres étudiants. Il s\'agit d\'une application orientée organisation et gestion, avec un travail partagé sur la structure, l\'interface et les fonctionnalités.',
     link: 'https://github.com/2ulian/uniliste',
   }
 ];
@@ -57,6 +58,7 @@ interface Project {
   description: string;
   longDescription: string;
   link: string;
+  secondLink?: string;
 }
 
 const Projects: React.FC = () => {
@@ -72,7 +74,7 @@ const Projects: React.FC = () => {
 
   return (
     <>
-      <section style={{ padding: '50px', textAlign: 'center', backgroundColor: '#1a1a1a', color: '#f0f0f0' }}>
+      <section id="projects" style={{ padding: '50px', textAlign: 'center', backgroundColor: '#1a1a1a', color: '#f0f0f0' }}>
         <h2>Mes Projets</h2>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '20px', marginTop: '30px' }}>
           {projectsData.map((project, index) => (
